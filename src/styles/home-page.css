@@ -1,0 +1,289 @@
+
+/* =================================
+   HOMEPAGE BASE
+================================= */
+
+.home-page {
+  min-height: 100vh;
+  background: #080808;
+  color: #F5F5F5;
+  overflow-x: hidden;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.home-page .hero-section {
+  min-height: 75vh;
+  padding: 60px 8% 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.home-page .hero-content {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* =================================
+   HERO PORTRAIT
+================================= */
+
+.home-page .hero-portrait {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 52%;
+  max-width: 650px;
+  height: 680px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* PORTRAIT IMAGE */
+
+.home-page .hero-portrait img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 140%;
+  height: 120%;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: scale(1.15);
+  transform-origin: bottom center;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.75) 82%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.75) 82%,
+    transparent 100%
+  );
+
+  filter: drop-shadow(
+    0 10px 35px rgba(0, 0, 0, 0.3)
+  );
+}
+
+/* RED AMBIENT GLOW */
+
+.home-page .hero-portrait::before {
+  content: "";
+  position: absolute;
+  width: 95%;
+  height: 80%;
+  left: 3%;
+  bottom: 5%;
+  background: radial-gradient(
+    ellipse,
+    rgba(198, 40, 40, 0.28) 0%,
+    rgba(198, 40, 40, 0.10) 45%,
+    transparent 75%
+  );
+  filter: blur(65px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =================================
+   HERO TEXT
+================================= */
+
+.home-page .hero-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.home-page .hero-label {
+  color: #C62828;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.home-page .hero-text h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.95;
+  margin-bottom: 25px;
+  color: #F5F5F5;
+  font-weight: 400;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+
+.home-page .hero-text h1 span {
+  color: #C62828;
+}
+
+.home-page .hero-description {
+  color: #999999;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 30px;
+}
+
+/* =================================
+   HERO BUTTON
+================================= */
+
+.home-page .hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: #F5F5F5;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #C62828;
+  padding-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.home-page .hero-button:hover {
+  color: #C62828;
+}
+
+.home-page .hero-button span {
+  color: #C62828;
+}
+
+/* =================================
+   HERO FOOTER
+================================= */
+
+.home-page .hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 35px;
+  color: #777777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1024px) {
+
+  .home-page .hero-section {
+    padding: 50px 6% 30px;
+  }
+
+  .home-page .hero-content {
+    gap: 30px;
+  }
+
+  .home-page .hero-portrait {
+    flex-basis: 48%;
+    height: 520px;
+  }
+
+  .home-page .hero-text h1 {
+    font-size: clamp(44px, 6vw, 68px);
+  }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+  .home-page .hero-section {
+    min-height: auto;
+    padding: 65px 7% 30px;
+  }
+
+  .home-page .hero-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .home-page .hero-portrait {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    height: 480px;
+  }
+
+  .home-page .hero-text {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+  }
+
+  .home-page .hero-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .home-page .hero-text h1 {
+    font-size: clamp(44px, 9vw, 68px);
+  }
+
+  .home-page .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-page .hero-bottom {
+    margin-top: 45px;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+  .home-page .hero-section {
+    padding: 45px 6% 25px;
+  }
+
+  .home-page .hero-portrait {
+    height: 380px;
+  }
+
+  .home-page .hero-text h1 {
+    font-size: 44px;
+  }
+
+  .home-page .hero-description {
+    font-size: 13px;
+  }
+
+  .home-page .hero-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+}
