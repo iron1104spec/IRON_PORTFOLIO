@@ -5,25 +5,25 @@ const projects = [
   {
     title: "VLOG",
     file: "/videos/vlog.mp4",
-    format: "PORTRAIT",
+    
     className: "project-portrait project-left",
   },
   {
     title: "MULTO",
     file: "/videos/multo.mp4",
-    format: "LANDSCAPE",
+   
     className: "project-landscape project-top",
   },
   {
-    title: "BIT",
+    title: "BIT King and Queen",
     file: "/videos/bit.mp4",
-    format: "LANDSCAPE",
+    
     className: "project-landscape project-bottom",
   },
   {
     title: "TIKTALK",
     file: "/videos/tiktalk.mp4",
-    format: "PORTRAIT",
+  
     className: "project-portrait project-right",
   },
 ];

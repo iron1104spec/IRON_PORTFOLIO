@@ -32,9 +32,7 @@
   gap: 50px;
 }
 
-/* =================================
-   HERO PORTRAIT
-================================= */
+/* HERO PORTRAIT */
 
 .home-page .hero-portrait {
   position: relative;
@@ -79,8 +77,6 @@
   filter: drop-shadow(0 10px 35px rgba(0, 0, 0, 0.3));
 }
 
-/* RED AMBIENT GLOW */
-
 .home-page .hero-portrait::before {
   content: "";
   position: absolute;
@@ -99,9 +95,7 @@
   pointer-events: none;
 }
 
-/* =================================
-   HERO TEXT
-================================= */
+/* HERO TEXT */
 
 .home-page .hero-text {
   flex: 1;
@@ -116,7 +110,7 @@
 }
 
 .home-page .hero-text h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(48px, 6vw, 88px);
   line-height: 0.95;
   margin-bottom: 25px;
@@ -137,9 +131,7 @@
   margin-bottom: 30px;
 }
 
-/* =================================
-   HERO BUTTON
-================================= */
+/* HERO BUTTON */
 
 .home-page .hero-button {
   display: inline-flex;
@@ -162,9 +154,7 @@
   color: #C62828;
 }
 
-/* =================================
-   HERO FOOTER
-================================= */
+/* HERO FOOTER */
 
 .home-page .hero-bottom {
   display: flex;
@@ -185,14 +175,24 @@
   isolation: isolate;
   padding: 110px 8%;
   overflow: hidden;
-
   background:
-    radial-gradient(ellipse at 15% 45%, rgba(198, 40, 40, 0.10), transparent 38%),
-    radial-gradient(ellipse at 85% 80%, rgba(198, 40, 40, 0.07), transparent 35%),
-    linear-gradient(180deg, #080808 0%, #101010 50%, #080808 100%);
+    radial-gradient(
+      ellipse at 15% 45%,
+      rgba(198, 40, 40, 0.10),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(198, 40, 40, 0.07),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #080808 0%,
+      #101010 50%,
+      #080808 100%
+    );
 }
-
-/* SUBTLE BACKGROUND TEXTURE */
 
 .home-page .projects-section::before {
   content: "";
@@ -205,24 +205,20 @@
   background-size: 5px 5px;
 }
 
-/* =================================
-   SCROLL ANIMATIONS (FADE UP & SCALE)
-================================= */
+/* PROJECT ANIMATIONS */
 
-/* Default State: Nakatago at nakababa */
 .home-page .heading-left,
 .home-page .heading-right,
 .home-page .project-card {
   opacity: 0;
   transform: translateY(40px) scale(0.95);
-  transition: 
+  transition:
     opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.4s ease,
     box-shadow 0.4s ease;
 }
 
-/* Visible State: Lalabas pag na-scroll na (triggered by JS) */
 .home-page .projects-section.is-visible .heading-left,
 .home-page .projects-section.is-visible .heading-right,
 .home-page .projects-section.is-visible .project-card {
@@ -230,30 +226,42 @@
   transform: translateY(0) scale(1);
 }
 
-/* Sunod-sunod na labas (Staggered Delays) */
-.home-page .projects-section.is-visible .heading-left { transition-delay: 0.1s; }
-.home-page .projects-section.is-visible .heading-right { transition-delay: 0.3s; }
+.home-page .projects-section.is-visible .heading-left {
+  transition-delay: 0.1s;
+}
 
-.home-page .projects-section.is-visible .project-card:nth-child(1) { transition-delay: 0.4s; }
-.home-page .projects-section.is-visible .project-card:nth-child(2) { transition-delay: 0.55s; }
-.home-page .projects-section.is-visible .project-card:nth-child(3) { transition-delay: 0.7s; }
-.home-page .projects-section.is-visible .project-card:nth-child(4) { transition-delay: 0.85s; }
+.home-page .projects-section.is-visible .heading-right {
+  transition-delay: 0.3s;
+}
 
-/* =================================
-   SECTION HEADING (EDITORIAL SPLIT LAYOUT)
-================================= */
+.home-page .projects-section.is-visible .project-card:nth-child(1) {
+  transition-delay: 0.4s;
+}
+
+.home-page .projects-section.is-visible .project-card:nth-child(2) {
+  transition-delay: 0.55s;
+}
+
+.home-page .projects-section.is-visible .project-card:nth-child(3) {
+  transition-delay: 0.7s;
+}
+
+.home-page .projects-section.is-visible .project-card:nth-child(4) {
+  transition-delay: 0.85s;
+}
+
+/* SECTION HEADING */
 
 .home-page .section-heading {
   position: relative;
   z-index: 1;
   max-width: 1150px;
-  margin: 0 auto 60px; 
-  padding-top: 40px; 
-  border-top: 1px solid #222; 
-  
+  margin: 0 auto 60px;
+  padding-top: 40px;
+  border-top: 1px solid #222;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end; 
+  align-items: flex-end;
   gap: 40px;
 }
 
@@ -266,16 +274,16 @@
   font-size: 12px;
   letter-spacing: 4px;
   font-weight: 600;
-  margin-bottom: 15px; 
+  margin-bottom: 15px;
   display: block;
 }
 
 .home-page .section-heading h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: clamp(48px, 6vw, 82px);
-  line-height: 1.1; /* Inayos para hindi magdikit */
+  line-height: 1.1;
   font-weight: 400;
-  margin: 0; 
+  margin: 0;
 }
 
 .home-page .section-heading h2 span {
@@ -283,8 +291,8 @@
 }
 
 .home-page .heading-right {
-  flex: 0 0 350px; 
-  padding-bottom: 8px; 
+  flex: 0 0 350px;
+  padding-bottom: 8px;
 }
 
 .home-page .heading-right .section-desc {
@@ -294,9 +302,7 @@
   margin: 0;
 }
 
-/* =================================
-   VIDEO COLLAGE
-================================= */
+/* PROJECT GRID */
 
 .home-page .projects-grid {
   position: relative;
@@ -304,16 +310,13 @@
   width: 100%;
   max-width: 1150px;
   margin: 0 auto;
-
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   grid-template-rows: repeat(2, clamp(180px, 20vw, 270px));
   gap: 14px;
 }
 
-/* =================================
-   VIDEO CARD (PREMIUM HOVER EFFECTS)
-================================= */
+/* PROJECT CARDS */
 
 .home-page .project-card {
   position: relative;
@@ -323,23 +326,20 @@
   min-width: 0;
   padding: 0;
   overflow: hidden;
-
   border: 1px solid #292929;
   border-radius: 5px;
   background: #151515;
-
   cursor: pointer;
   text-align: left;
 }
 
-/* Premium Hover: Konting angat at may red glow shadow */
 .home-page .project-card:hover {
   border-color: rgba(198, 40, 40, 0.8);
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(198, 40, 40, 0.15), 0 10px 20px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 20px 40px rgba(198, 40, 40, 0.15),
+    0 10px 20px rgba(0, 0, 0, 0.5);
 }
-
-/* VIDEO THUMBNAILS */
 
 .home-page .project-card video {
   display: block;
@@ -354,14 +354,12 @@
   transform: scale(1.08);
 }
 
-/* LEFT PORTRAIT */
+/* COLLAGE POSITIONS */
 
 .home-page .project-left {
   grid-column: 1;
   grid-row: 1 / span 2;
 }
-
-/* CENTER LANDSCAPE */
 
 .home-page .project-top {
   grid-column: 2 / span 2;
@@ -373,30 +371,27 @@
   grid-row: 2;
 }
 
-/* RIGHT PORTRAIT */
-
 .home-page .project-right {
   grid-column: 4;
   grid-row: 1 / span 2;
 }
 
-/* =================================
-   VIDEO OVERLAY
-================================= */
+/* PROJECT OVERLAY */
 
 .home-page .project-overlay {
   position: absolute;
   inset: 0;
-
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-
   padding: 18px;
   color: #F5F5F5;
-
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 65%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    transparent 65%
+  );
 }
 
 .home-page .project-format {
@@ -407,7 +402,7 @@
 }
 
 .home-page .project-title {
-  font-family: 'Anton', sans-serif;
+  font-family: "Anton", sans-serif;
   font-size: 23px;
   letter-spacing: 1px;
 }
@@ -416,21 +411,16 @@
   position: absolute;
   top: 16px;
   right: 16px;
-
   width: 34px;
   height: 34px;
-
   display: grid;
   place-items: center;
-
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
-
   font-size: 17px;
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Pag hover, iikot ng konti yung arrow */
 .home-page .project-card:hover .project-play {
   background: #C62828;
   border-color: #C62828;
@@ -438,7 +428,7 @@
 }
 
 /* =================================
-   PREMIUM VIDEO PREVIEW MODAL
+   VIDEO MODAL
 ================================= */
 
 .video-modal {
@@ -492,8 +482,6 @@
   font-size: 11px;
 }
 
-/* CLOSE BUTTON */
-
 .video-modal-close {
   position: absolute;
   top: 22px;
@@ -514,6 +502,260 @@
 .video-modal-close:hover {
   background: #C62828;
   border-color: #C62828;
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
+
+.about-section {
+  min-height: 100vh;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #080808;
+  color: #F5F5F5;
+}
+
+/* SOLID BLACK SA KALAHATI (LEFT SIDE) */
+.about-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; /* Sakop ang kalahati */
+  height: 100%;
+  background: #080808; /* Solid black */
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* GRADIENT SA KANANG KALAHATI (RIGHT SIDE) */
+.about-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 85% 48%,
+      rgba(198, 40, 40, 0.17) 0%,
+      rgba(198, 40, 40, 0.07) 35%,
+      transparent 68%
+    );
+}
+
+/* ABOUT CONTAINER */
+
+.about-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+  z-index: 1;
+}
+
+/* =================================
+   PHONE VIDEO - LEFT SIDE
+================================= */
+
+.about-visual {
+  width: 100%;
+  height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  /* Transparent na para lumabas ang solid black sa likod */
+  background: transparent; 
+}
+
+/* PHONE VIDEO */
+
+.about-visual video {
+  display: block;
+  position: relative;
+  z-index: 1;
+
+  height: 720px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+
+  /* Ibinalik sa scale(1.08) para hindi mag-zoom in nang sobra */
+  transform: scale(1.08);
+  transform-origin: center;
+
+  /* Mask para mag-blend sa itim na background */
+  -webkit-mask-image: 
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  
+  mask-image: 
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+
+  filter: drop-shadow(0 0 20px rgba(8, 8, 8, 0.8));
+
+  animation: phoneEntrance 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes phoneEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+}
+
+/* =================================
+   ABOUT CONTENT - RIGHT SIDE
+================================= */
+
+.about-content {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  animation: contentEntrance 1s 0.2s ease both;
+}
+
+@keyframes contentEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* SECTION LABEL */
+
+.about-label {
+  color: #C62828;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+/* MAIN HEADING */
+
+.about-content h2,
+.about-heading {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(65px, 7vw, 100px);
+  line-height: 0.92;
+  font-weight: 400;
+  margin: 0 0 25px;
+  color: #F5F5F5;
+}
+
+.about-content h2 span,
+.about-heading span {
+  color: #C62828;
+}
+
+/* CREATOR NAME */
+
+.about-name {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  color: #F5F5F5;
+  margin: 0 0 18px;
+}
+
+/* ROLE */
+
+.about-role {
+  color: #F5F5F5;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 20px;
+}
+
+/* DESCRIPTION */
+
+.about-description {
+  max-width: 620px;
+  color: #A3A3A3;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  line-height: 2;
+  text-align: justify;
+  margin: 0;
+}
+
+/* =================================
+   CREATIVE SPACE
+================================= */
+
+.creative-space {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid #292929;
+}
+
+.creative-space-label {
+  color: #C62828;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.app-icons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #999999;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+}
+
+.app-item img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.app-item:hover img {
+  transform: translateY(-7px) scale(1.08);
+  filter: drop-shadow(0 5px 12px rgba(198, 40, 40, 0.3));
 }
 
 /* =================================
@@ -557,6 +799,44 @@
   .home-page .projects-grid {
     grid-template-rows: repeat(2, clamp(170px, 25vw, 230px));
     gap: 10px;
+  }
+}
+
+/* =================================
+   ABOUT TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 85px 6%;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-visual {
+    height: 540px;
+  }
+
+  .about-visual video {
+    height: 600px;
+  }
+
+  .about-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .about-content h2,
+  .about-heading {
+    font-size: clamp(60px, 10vw, 85px);
+  }
+  
+  /* Sa tablet, gawin nating full black ang background */
+  .about-section::before {
+    width: 100%;
   }
 }
 
@@ -609,8 +889,6 @@
     flex-wrap: wrap;
     font-size: 9px;
   }
-
-  /* SELECTED WORKS */
 
   .home-page .projects-section {
     padding: 80px 6%;
@@ -688,8 +966,6 @@
     text-align: center;
   }
 
-  /* SELECTED WORKS */
-
   .home-page .projects-section {
     padding: 65px 5%;
   }
@@ -721,8 +997,6 @@
     padding: 9px;
   }
 
-  /* VIDEO PLAYER */
-
   .video-modal {
     padding: 12px;
   }
@@ -745,10 +1019,55 @@
     height: 36px;
     font-size: 23px;
   }
+
+  .about-section {
+    padding: 70px 6%;
+  }
+
+  .about-container {
+    gap: 20px;
+  }
+
+  .about-visual {
+    height: 390px;
+  }
+
+  .about-visual video {
+    height: 430px;
+    max-width: 100%;
+    transform: scale(1.05); /* Konting adjust sa mobile */
+  }
+
+  .about-content h2,
+  .about-heading {
+    font-size: 58px;
+  }
+
+  .about-name {
+    font-size: 23px;
+  }
+
+  .about-description {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .creative-space {
+    margin-top: 30px;
+  }
+
+  .app-icons {
+    gap: 22px;
+  }
+
+  .app-item img {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 /* =================================
-   REDUCED MOTION ACCESSIBILITY
+   REDUCED MOTION
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -756,10 +1075,13 @@
   .home-page .project-card video,
   .home-page .project-play,
   .home-page .heading-left,
-  .home-page .heading-right {
+  .home-page .heading-right,
+  .about-visual video,
+  .about-content {
     transition: none;
     animation: none;
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
