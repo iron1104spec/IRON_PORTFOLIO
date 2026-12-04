@@ -1,21 +1,109 @@
 
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Phone3D from "./Phone3D";
+
+gsap.registerPlugin(ScrollTrigger);
+
 function About() {
+  const aboutRef = useRef(null);
+
   const apps = [
-    { name: "CapCut", icon: "/images/apps/capcut.png" },
-    { name: "Canva", icon: "/images/apps/canva.png" },
-    { name: "VS Code", icon: "/images/apps/vscode.png" },
-    // Add more apps here
+    { name: "CapCut", icon: "/images/capcut.png" },
+    { name: "Alight Motion", icon: "/images/am.png" },
   ];
 
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".about-section",
+          start: "top 75%",
+          once: true,
+        },
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      tl.from(".about-visual", {
+        opacity: 0,
+        x: -50,
+        duration: 1,
+      })
+        .from(
+          ".about-label",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+          },
+          "-=0.4"
+        )
+        .from(
+          ".about-content h2",
+          {
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+          },
+          "-=0.3"
+        )
+        .from(
+          ".about-role",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+          },
+          "-=0.3"
+        )
+        .from(
+          ".about-description",
+          {
+            opacity: 0,
+            y: 20,
+            stagger: 0.2,
+            duration: 0.7,
+          },
+          "-=0.2"
+        )
+        .from(
+          ".creative-space",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.7,
+          },
+          "-=0.2"
+        )
+        .from(
+          ".app-item",
+          {
+            opacity: 0,
+            y: 15,
+            stagger: 0.15,
+            duration: 0.5,
+          },
+          "-=0.2"
+        );
+    }, aboutRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="about-section" id="about">
+    <section
+      className="about-section"
+      id="about"
+      ref={aboutRef}
+    >
       <div className="about-container">
 
-        {/* LEFT: CREATIVE VISUAL */}
+        {/* LEFT: INTERACTIVE 3D PHONE */}
         <div className="about-visual">
-          <video autoPlay muted loop playsInline>
-            <source src="/videos/iron.mp4" type="video/mp4" />
-          </video>
+          <Phone3D />
         </div>
 
         {/* RIGHT: ABOUT ARRONE */}

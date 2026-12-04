@@ -1,0 +1,21 @@
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .phone-scene {
+    min-height: 500px;
+  }
+
+  .phone-float {
+    width: 190px;
+    height: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-float,
+  .phone-3d {
+    animation: none;
+  }
+}

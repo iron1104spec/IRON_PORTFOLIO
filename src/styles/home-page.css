@@ -57,23 +57,8 @@
   object-position: bottom center;
   transform: scale(1.15);
   transform-origin: bottom center;
-
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 68%,
-    rgba(0, 0, 0, 0.75) 82%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 68%,
-    rgba(0, 0, 0, 0.75) 82%,
-    transparent 100%
-  );
-
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.75) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.75) 82%, transparent 100%);
   filter: drop-shadow(0 10px 35px rgba(0, 0, 0, 0.3));
 }
 
@@ -84,12 +69,7 @@
   height: 80%;
   left: 3%;
   bottom: 5%;
-  background: radial-gradient(
-    ellipse,
-    rgba(198, 40, 40, 0.28) 0%,
-    rgba(198, 40, 40, 0.10) 45%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse, rgba(198, 40, 40, 0.28) 0%, rgba(198, 40, 40, 0.10) 45%, transparent 75%);
   filter: blur(65px);
   z-index: 0;
   pointer-events: none;
@@ -167,7 +147,7 @@
 }
 
 /* =================================
-   SELECTED WORKS SECTION
+   SELECTED WORKS
 ================================= */
 
 .home-page .projects-section {
@@ -175,23 +155,9 @@
   isolation: isolate;
   padding: 110px 8%;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 15% 45%,
-      rgba(198, 40, 40, 0.10),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 85% 80%,
-      rgba(198, 40, 40, 0.07),
-      transparent 35%
-    ),
-    linear-gradient(
-      180deg,
-      #080808 0%,
-      #101010 50%,
-      #080808 100%
-    );
+  background: radial-gradient(ellipse at 15% 45%, rgba(198, 40, 40, 0.10), transparent 38%),
+              radial-gradient(ellipse at 85% 80%, rgba(198, 40, 40, 0.07), transparent 35%),
+              linear-gradient(180deg, #080808 0%, #101010 50%, #080808 100%);
 }
 
 .home-page .projects-section::before {
@@ -212,11 +178,10 @@
 .home-page .project-card {
   opacity: 0;
   transform: translateY(40px) scale(0.95);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
 }
 
 .home-page .projects-section.is-visible .heading-left,
@@ -226,29 +191,12 @@
   transform: translateY(0) scale(1);
 }
 
-.home-page .projects-section.is-visible .heading-left {
-  transition-delay: 0.1s;
-}
-
-.home-page .projects-section.is-visible .heading-right {
-  transition-delay: 0.3s;
-}
-
-.home-page .projects-section.is-visible .project-card:nth-child(1) {
-  transition-delay: 0.4s;
-}
-
-.home-page .projects-section.is-visible .project-card:nth-child(2) {
-  transition-delay: 0.55s;
-}
-
-.home-page .projects-section.is-visible .project-card:nth-child(3) {
-  transition-delay: 0.7s;
-}
-
-.home-page .projects-section.is-visible .project-card:nth-child(4) {
-  transition-delay: 0.85s;
-}
+.home-page .projects-section.is-visible .heading-left { transition-delay: 0.1s; }
+.home-page .projects-section.is-visible .heading-right { transition-delay: 0.3s; }
+.home-page .projects-section.is-visible .project-card:nth-child(1) { transition-delay: 0.4s; }
+.home-page .projects-section.is-visible .project-card:nth-child(2) { transition-delay: 0.55s; }
+.home-page .projects-section.is-visible .project-card:nth-child(3) { transition-delay: 0.7s; }
+.home-page .projects-section.is-visible .project-card:nth-child(4) { transition-delay: 0.85s; }
 
 /* SECTION HEADING */
 
@@ -265,9 +213,7 @@
   gap: 40px;
 }
 
-.home-page .heading-left {
-  flex: 1;
-}
+.home-page .heading-left { flex: 1; }
 
 .home-page .section-label {
   color: #C62828;
@@ -286,20 +232,20 @@
   margin: 0;
 }
 
-.home-page .section-heading h2 span {
-  color: #C62828;
-}
+.home-page .section-heading h2 span { color: #C62828; }
 
 .home-page .heading-right {
   flex: 0 0 350px;
   padding-bottom: 8px;
 }
 
-.home-page .heading-right .section-desc {
+.home-page .heading-right .section-desc,
+.home-page .section-heading > p:last-child {
   color: #999999;
   font-size: 15px;
   line-height: 1.7;
   margin: 0;
+  max-width: 350px;
 }
 
 /* PROJECT GRID */
@@ -336,9 +282,7 @@
 .home-page .project-card:hover {
   border-color: rgba(198, 40, 40, 0.8);
   transform: translateY(-8px) scale(1.02);
-  box-shadow:
-    0 20px 40px rgba(198, 40, 40, 0.15),
-    0 10px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 40px rgba(198, 40, 40, 0.15), 0 10px 20px rgba(0, 0, 0, 0.5);
 }
 
 .home-page .project-card video {
@@ -350,31 +294,14 @@
   transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.home-page .project-card:hover video {
-  transform: scale(1.08);
-}
+.home-page .project-card:hover video { transform: scale(1.08); }
 
 /* COLLAGE POSITIONS */
 
-.home-page .project-left {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.home-page .project-top {
-  grid-column: 2 / span 2;
-  grid-row: 1;
-}
-
-.home-page .project-bottom {
-  grid-column: 2 / span 2;
-  grid-row: 2;
-}
-
-.home-page .project-right {
-  grid-column: 4;
-  grid-row: 1 / span 2;
-}
+.home-page .project-left { grid-column: 1; grid-row: 1 / span 2; }
+.home-page .project-top { grid-column: 2 / span 2; grid-row: 1; }
+.home-page .project-bottom { grid-column: 2 / span 2; grid-row: 2; }
+.home-page .project-right { grid-column: 4; grid-row: 1 / span 2; }
 
 /* PROJECT OVERLAY */
 
@@ -387,11 +314,7 @@
   align-items: flex-start;
   padding: 18px;
   color: #F5F5F5;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85),
-    transparent 65%
-  );
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 65%);
 }
 
 .home-page .project-format {
@@ -520,33 +443,25 @@
   color: #F5F5F5;
 }
 
-/* SOLID BLACK SA KALAHATI (LEFT SIDE) */
 .about-section::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 50%; /* Sakop ang kalahati */
+  width: 50%;
   height: 100%;
-  background: #080808; /* Solid black */
+  background: #080808;
   z-index: -2;
   pointer-events: none;
 }
 
-/* GRADIENT SA KANANG KALAHATI (RIGHT SIDE) */
 .about-section::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 85% 48%,
-      rgba(198, 40, 40, 0.17) 0%,
-      rgba(198, 40, 40, 0.07) 35%,
-      transparent 68%
-    );
+  background: radial-gradient(ellipse at 85% 48%, rgba(198, 40, 40, 0.17) 0%, rgba(198, 40, 40, 0.07) 35%, transparent 68%);
 }
 
 /* ABOUT CONTAINER */
@@ -563,69 +478,21 @@
   z-index: 1;
 }
 
-/* =================================
-   PHONE VIDEO - LEFT SIDE
-================================= */
+/* ABOUT VISUAL / PHONE AREA */
 
 .about-visual {
   width: 100%;
-  height: 650px;
+  min-width: 0;
+  min-height: 850px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
-  /* Transparent na para lumabas ang solid black sa likod */
-  background: transparent; 
-}
-
-/* PHONE VIDEO */
-
-.about-visual video {
-  display: block;
-  position: relative;
-  z-index: 1;
-
-  height: 720px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-
-  /* Ibinalik sa scale(1.08) para hindi mag-zoom in nang sobra */
-  transform: scale(1.08);
-  transform-origin: center;
-
-  /* Mask para mag-blend sa itim na background */
-  -webkit-mask-image: 
-    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-  
-  mask-image: 
-    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-  
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-
-  filter: drop-shadow(0 0 20px rgba(8, 8, 8, 0.8));
-
-  animation: phoneEntrance 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes phoneEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(1);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1.08);
-  }
+  overflow: visible;
 }
 
 /* =================================
-   ABOUT CONTENT - RIGHT SIDE
+   ABOUT CONTENT
 ================================= */
 
 .about-content {
@@ -636,17 +503,8 @@
 }
 
 @keyframes contentEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-    filter: blur(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+  from { opacity: 0; transform: translateY(25px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 /* SECTION LABEL */
@@ -676,39 +534,45 @@
   color: #C62828;
 }
 
-/* CREATOR NAME */
+/* =================================
+   CREATOR NAME & ROLE 
+================================= */
 
 .about-name {
+  color: #FFFFFF !important;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(25px, 3vw, 38px);
-  font-weight: 800;
+  font-size: clamp(35px, 4vw, 50px) !important; 
+  font-weight: 900 !important;
   letter-spacing: 1px;
-  line-height: 1.2;
-  color: #F5F5F5;
-  margin: 0 0 18px;
+  line-height: 1.15;
+  margin: 0 0 15px;
 }
 
-/* ROLE */
-
 .about-role {
-  color: #F5F5F5;
+  color: #FFFFFF !important; 
   font-family: "Manrope", sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  margin-bottom: 20px;
+  font-size: clamp(32px, 3.5vw, 48px) !important; 
+  font-weight: 900 !important; 
+  letter-spacing: 2px;
+  line-height: 1.5;
+  margin: 0 0 35px;
+  text-transform: uppercase;
 }
 
 /* DESCRIPTION */
 
 .about-description {
   max-width: 620px;
-  color: #A3A3A3;
+  color: #CCCCCC;
   font-family: "Manrope", sans-serif;
-  font-size: 14px;
-  line-height: 2;
+  font-size: 15px;
+  line-height: 1.9;
   text-align: justify;
-  margin: 0;
+  margin: 0 0 20px;
+}
+
+.about-description:last-of-type {
+  margin-bottom: 0;
 }
 
 /* =================================
@@ -716,46 +580,117 @@
 ================================= */
 
 .creative-space {
-  margin-top: 38px;
-  padding-top: 25px;
-  border-top: 1px solid #292929;
+  margin-top: 45px;
+  padding-top: 30px;
+  border-top: 1px solid #333;
 }
 
 .creative-space-label {
-  color: #C62828;
-  font-size: 10px;
+  color: #FF4D4D;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+  display: block;
+  text-transform: uppercase;
 }
+
+/* =================================
+   MAS MALALAKING APP ICONS 
+================================= */
 
 .app-icons {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 55px; 
 }
 
 .app-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  color: #999999;
+  gap: 15px;
+}
+
+.app-item span {
+  display: block;
+  color: #FFFFFF;
   font-family: "Manrope", sans-serif;
-  font-size: 11px;
+  font-size: 16px; 
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
 }
 
 .app-item img {
-  width: 42px;
-  height: 42px;
+  width: 100px;   
+  height: 100px;  
   object-fit: contain;
-  transition: transform 0.35s ease, filter 0.35s ease;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.7));
 }
 
 .app-item:hover img {
-  transform: translateY(-7px) scale(1.08);
-  filter: drop-shadow(0 5px 12px rgba(198, 40, 40, 0.3));
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* =================================
+   3D PHONE CONTAINER & GLOW
+================================= */
+
+.phone-3d-container {
+  width: 100%;
+  height: 650px; 
+  min-height: 650px;
+  position: relative;
+  display: block;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.phone-3d-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ANIMATED CINEMATIC PHONE GLOW */
+.phone-3d-container::before,
+.phone-3d-container::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 65%;
+  top: 17%;
+  left: 12.5%;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phone-3d-container::before {
+  background: radial-gradient(ellipse, rgba(198, 40, 40, 0.24), rgba(198, 40, 40, 0.06) 45%, transparent 75%);
+  animation: redPhoneGlow 7s ease-in-out infinite alternate;
+}
+
+.phone-3d-container::after {
+  background: radial-gradient(ellipse, rgba(65, 105, 225, 0.18), rgba(65, 105, 225, 0.04) 45%, transparent 75%);
+  animation: bluePhoneGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes redPhoneGlow {
+  0% { opacity: 0.4; transform: translate(-12px, 5px) scale(0.9); }
+  100% { opacity: 1; transform: translate(15px, -10px) scale(1.15); }
+}
+
+@keyframes bluePhoneGlow {
+  0% { opacity: 0.9; transform: translate(15px, -5px) scale(1.1); }
+  100% { opacity: 0.35; transform: translate(-15px, 12px) scale(0.9); }
 }
 
 /* =================================
@@ -763,43 +698,21 @@
 ================================= */
 
 @media (max-width: 1024px) {
-  .home-page .hero-section {
-    padding: 50px 6% 30px;
-  }
+  .home-page .hero-section { padding: 50px 6% 30px; }
+  .home-page .hero-content { gap: 30px; }
+  .home-page .hero-portrait { flex-basis: 48%; height: 520px; }
+  .home-page .hero-text h1 { font-size: clamp(44px, 6vw, 68px); }
+  .home-page .projects-section { padding: 90px 6%; }
+  
+  .home-page .section-heading { flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 25px; }
+  .home-page .heading-right { flex: auto; padding-bottom: 0; }
+  .home-page .section-heading > p:last-child { max-width: 500px; }
+  
+  .home-page .projects-grid { grid-template-rows: repeat(2, clamp(170px, 25vw, 230px)); gap: 10px; }
 
-  .home-page .hero-content {
-    gap: 30px;
-  }
-
-  .home-page .hero-portrait {
-    flex-basis: 48%;
-    height: 520px;
-  }
-
-  .home-page .hero-text h1 {
-    font-size: clamp(44px, 6vw, 68px);
-  }
-
-  .home-page .projects-section {
-    padding: 90px 6%;
-  }
-
-  .home-page .section-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 25px;
-  }
-
-  .home-page .heading-right {
-    flex: auto;
-    padding-bottom: 0;
-  }
-
-  .home-page .projects-grid {
-    grid-template-rows: repeat(2, clamp(170px, 25vw, 230px));
-    gap: 10px;
-  }
+  .about-container { gap: 35px; }
+  .phone-3d-container { height: 600px; min-height: 600px; }
+  .about-visual { min-height: 720px; }
 }
 
 /* =================================
@@ -807,37 +720,15 @@
 ================================= */
 
 @media (max-width: 900px) {
-  .about-section {
-    padding: 85px 6%;
-  }
-
-  .about-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .about-visual {
-    height: 540px;
-  }
-
-  .about-visual video {
-    height: 600px;
-  }
-
-  .about-content {
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .about-content h2,
-  .about-heading {
-    font-size: clamp(60px, 10vw, 85px);
-  }
+  .about-section { padding: 85px 6%; }
+  .about-container { grid-template-columns: 1fr; gap: 20px; }
   
-  /* Sa tablet, gawin nating full black ang background */
-  .about-section::before {
-    width: 100%;
-  }
+  .about-visual { min-height: 620px; }
+  .phone-3d-container { height: 580px; min-height: 580px; }
+  
+  .about-content { max-width: 700px; margin: 0 auto; }
+  .about-content h2, .about-heading { font-size: clamp(60px, 10vw, 85px); }
+  .about-section::before { width: 100%; }
 }
 
 /* =================================
@@ -845,99 +736,36 @@
 ================================= */
 
 @media (max-width: 768px) {
-  .home-page .hero-section {
-    min-height: auto;
-    padding: 65px 7% 30px;
-  }
+  .home-page .hero-section { min-height: auto; padding: 65px 7% 30px; }
+  .home-page .hero-content { flex-direction: column; align-items: center; gap: 35px; }
+  .home-page .hero-portrait { flex: none; width: 100%; max-width: 480px; height: 480px; }
+  .home-page .hero-text { width: 100%; max-width: 550px; text-align: center; }
+  .home-page .hero-label { font-size: 10px; letter-spacing: 2px; }
+  .home-page .hero-text h1 { font-size: clamp(44px, 9vw, 68px); }
+  .home-page .hero-description { margin-left: auto; margin-right: auto; }
+  .home-page .hero-bottom { margin-top: 45px; gap: 15px; flex-wrap: wrap; font-size: 9px; }
+  
+  .home-page .projects-section { padding: 80px 6%; }
+  .home-page .section-heading h2 { font-size: clamp(42px, 8vw, 58px); }
+  .home-page .projects-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, clamp(170px, 38vw, 230px)); gap: 10px; }
+  
+  .home-page .project-left { grid-column: 1; grid-row: 1; }
+  .home-page .project-top { grid-column: 2; grid-row: 1; }
+  .home-page .project-bottom { grid-column: 1; grid-row: 2; }
+  .home-page .project-right { grid-column: 2; grid-row: 2; }
+  
+  .home-page .project-title { font-size: 18px; }
+  .home-page .project-overlay { padding: 12px; }
+  .home-page .project-play { width: 30px; height: 30px; top: 10px; right: 10px; }
 
-  .home-page .hero-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 35px;
-  }
-
-  .home-page .hero-portrait {
-    flex: none;
-    width: 100%;
-    max-width: 480px;
-    height: 480px;
-  }
-
-  .home-page .hero-text {
-    width: 100%;
-    max-width: 550px;
-    text-align: center;
-  }
-
-  .home-page .hero-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .home-page .hero-text h1 {
-    font-size: clamp(44px, 9vw, 68px);
-  }
-
-  .home-page .hero-description {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .home-page .hero-bottom {
-    margin-top: 45px;
-    gap: 15px;
-    flex-wrap: wrap;
-    font-size: 9px;
-  }
-
-  .home-page .projects-section {
-    padding: 80px 6%;
-  }
-
-  .home-page .section-heading h2 {
-    font-size: clamp(42px, 8vw, 58px);
-  }
-
-  .home-page .projects-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(2, clamp(170px, 38vw, 230px));
-    gap: 10px;
-  }
-
-  .home-page .project-left {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .home-page .project-top {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .home-page .project-bottom {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .home-page .project-right {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .home-page .project-title {
-    font-size: 18px;
-  }
-
-  .home-page .project-overlay {
-    padding: 12px;
-  }
-
-  .home-page .project-play {
-    width: 30px;
-    height: 30px;
-    top: 10px;
-    right: 10px;
-  }
+  .about-section { padding: 75px 6%; }
+  .about-container { gap: 15px; }
+  
+  .about-visual { min-height: 550px; }
+  .phone-3d-container { height: 520px; min-height: 520px; }
+  
+  .about-content h2, .about-heading { font-size: clamp(55px, 10vw, 75px); }
+  .about-name { font-size: clamp(28px, 6vw, 38px); }
 }
 
 /* =================================
@@ -945,125 +773,46 @@
 ================================= */
 
 @media (max-width: 480px) {
-  .home-page .hero-section {
-    padding: 45px 6% 25px;
-  }
+  .home-page .hero-section { padding: 45px 6% 25px; }
+  .home-page .hero-portrait { height: 380px; }
+  .home-page .hero-text h1 { font-size: 44px; }
+  .home-page .hero-description { font-size: 13px; }
+  .home-page .hero-bottom { justify-content: center; text-align: center; }
 
-  .home-page .hero-portrait {
-    height: 380px;
-  }
+  .home-page .projects-section { padding: 65px 5%; }
+  .home-page .section-heading { margin-bottom: 35px; padding-bottom: 20px; }
+  .home-page .section-heading h2 { font-size: clamp(42px, 12vw, 58px); margin-bottom: 15px; }
+  .home-page .section-heading > p:last-child { font-size: 13px; }
+  
+  .home-page .projects-grid { grid-template-rows: repeat(2, 190px); gap: 8px; }
+  .home-page .project-title { font-size: 16px; }
+  .home-page .project-format { font-size: 8px; }
+  .home-page .project-overlay { padding: 9px; }
 
-  .home-page .hero-text h1 {
-    font-size: 44px;
-  }
+  .video-modal { padding: 12px; }
+  .video-modal-content { max-width: 94vw; max-height: 82vh; padding: 8px; }
+  .video-modal-content video { max-width: 88vw; max-height: 68vh; }
+  .video-modal-close { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 23px; }
 
-  .home-page .hero-description {
-    font-size: 13px;
-  }
+  .about-section { padding: 65px 6%; }
+  .about-container { gap: 10px; }
+  
+  .about-visual { min-height: 480px; }
+  .phone-3d-container { height: 460px; min-height: 460px; }
+  
+  .about-content h2, .about-heading { font-size: 58px; }
+  .about-name { font-size: 29px; }
+  
+  .about-role { font-size: 22px !important; letter-spacing: 1.8px; margin-bottom: 28px; }
 
-  .home-page .hero-bottom {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .home-page .projects-section {
-    padding: 65px 5%;
-  }
-
-  .home-page .section-heading {
-    margin-bottom: 35px;
-    padding-bottom: 20px;
-  }
-
-  .home-page .section-heading h2 {
-    font-size: clamp(42px, 12vw, 58px);
-    margin-bottom: 15px;
-  }
-
-  .home-page .projects-grid {
-    grid-template-rows: repeat(2, 190px);
-    gap: 8px;
-  }
-
-  .home-page .project-title {
-    font-size: 16px;
-  }
-
-  .home-page .project-format {
-    font-size: 8px;
-  }
-
-  .home-page .project-overlay {
-    padding: 9px;
-  }
-
-  .video-modal {
-    padding: 12px;
-  }
-
-  .video-modal-content {
-    max-width: 94vw;
-    max-height: 82vh;
-    padding: 8px;
-  }
-
-  .video-modal-content video {
-    max-width: 88vw;
-    max-height: 68vh;
-  }
-
-  .video-modal-close {
-    top: 12px;
-    right: 12px;
-    width: 36px;
-    height: 36px;
-    font-size: 23px;
-  }
-
-  .about-section {
-    padding: 70px 6%;
-  }
-
-  .about-container {
-    gap: 20px;
-  }
-
-  .about-visual {
-    height: 390px;
-  }
-
-  .about-visual video {
-    height: 430px;
-    max-width: 100%;
-    transform: scale(1.05); /* Konting adjust sa mobile */
-  }
-
-  .about-content h2,
-  .about-heading {
-    font-size: 58px;
-  }
-
-  .about-name {
-    font-size: 23px;
-  }
-
-  .about-description {
-    font-size: 13px;
-    line-height: 1.9;
-  }
-
-  .creative-space {
-    margin-top: 30px;
-  }
-
-  .app-icons {
-    gap: 22px;
-  }
-
-  .app-item img {
-    width: 38px;
-    height: 38px;
-  }
+  .about-description { font-size: 14px; line-height: 1.8; text-align: justify; margin-bottom: 15px; }
+  .creative-space { margin-top: 35px; padding-top: 25px; }
+  .creative-space-label { font-size: 12px; }
+  
+  /* 🔥 MAS MALALAKING ICONS SA MOBILE 🔥 */
+  .app-icons { gap: 35px; }
+  .app-item img { width: 80px; height: 80px; }
+  .app-item span { font-size: 14px; }
 }
 
 /* =================================
@@ -1076,8 +825,9 @@
   .home-page .project-play,
   .home-page .heading-left,
   .home-page .heading-right,
-  .about-visual video,
-  .about-content {
+  .about-content,
+  .phone-float,
+  .phone-3d {
     transition: none;
     animation: none;
     opacity: 1;
