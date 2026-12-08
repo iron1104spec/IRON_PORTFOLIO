@@ -1,102 +1,15 @@
 
-import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PhoneMockup from "./PhoneMockup";
 
-gsap.registerPlugin(ScrollTrigger);
-
 function About() {
-  const aboutRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".about-section",
-          start: "top 75%",
-          once: true,
-        },
-        defaults: {
-          ease: "power3.out",
-        },
-      });
-
-      // PHONE ENTRANCE
-      tl.from(".about-visual", {
-        opacity: 0,
-        x: -60,
-        scale: 0.96,
-        duration: 1.2,
-      })
-
-        // ABOUT CONTENT REVEAL
-        .from(
-          ".about-label",
-          {
-            opacity: 0,
-            y: 20,
-            duration: 0.6,
-          },
-          "-=0.5"
-        )
-        .from(
-          ".about-heading",
-          {
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-          },
-          "-=0.3"
-        )
-        .from(
-          ".about-name, .about-role",
-          {
-            opacity: 0,
-            y: 20,
-            stagger: 0.15,
-            duration: 0.6,
-          },
-          "-=0.3"
-        )
-        .from(
-          ".about-description",
-          {
-            opacity: 0,
-            y: 20,
-            stagger: 0.2,
-            duration: 0.7,
-          },
-          "-=0.2"
-        )
-        .from(
-          ".creative-space",
-          {
-            opacity: 0,
-            y: 25,
-            duration: 0.8,
-          },
-          "-=0.2"
-        );
-    }, aboutRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      className="about-section"
-      id="about"
-      ref={aboutRef}
-    >
+    <section className="about-section" id="about">
       <div className="about-container">
 
-        {/* LEFT: 3D PHONE MOCKUP */}
         <div className="about-visual">
           <PhoneMockup />
         </div>
 
-        {/* RIGHT: ABOUT ARRONE */}
         <div className="about-content">
 
           <p className="about-label">
@@ -110,27 +23,27 @@ function About() {
           </h2>
 
           <p className="about-name">
-            ARRONE B. CAAGBAY
+            TESTING NEW ABOUT SECTION
           </p>
 
           <p className="about-role">
-            VIDEO EDITOR & DIGITAL CREATIVE
+            STUDENT & DIGITAL CREATIVE
           </p>
 
           <p className="about-description">
-            I'm a creative individual who enjoys exploring ideas,
-            experimenting with visuals, and turning simple concepts
-            into meaningful experiences. I'm always curious, always
-            learning, and always looking for new ways to express creativity.
+            I'm a student, video editor, and aspiring digital creative
+            from the Philippines, passionate about turning ideas into
+            engaging visual stories.
           </p>
 
           <p className="about-description">
-            For me, creativity isn't just about making something look
-            good. It's about telling stories, expressing ideas, and
-            creating something that people can connect with.
+            I enjoy exploring different editing styles, experimenting
+            with visuals, and finding creative ways to bring concepts
+            to life. Through every project, I aim to create work that
+            not only looks good but also communicates a story and
+            leaves an impression.
           </p>
 
-          {/* CREATIVE SPACE */}
           <div className="creative-space">
 
             <p className="creative-space-label">

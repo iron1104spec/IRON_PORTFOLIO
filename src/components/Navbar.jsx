@@ -1,23 +1,24 @@
+// src/components/Navbar.jsx
 
 function Navbar() {
   return (
-    <header className="navbar">
+    <nav className="navbar">
       <a href="#home" className="logo">
         ARRONE<span>.</span>
       </a>
 
-      <nav className="nav-links">
+      <div className="nav-links">
         <a href="#home">HOME</a>
-        <a href="#projects">MY WORK</a>
+        <a href="#work">MY WORK</a>
         <a href="#about">ABOUT</a>
         <a href="#contact">CONTACT</a>
-      </nav>
+      </div>
 
       <a href="#contact" className="nav-cta">
         LET'S TALK ↗
       </a>
-    </header>
-  );
+    </nav>
+  )
 }
 
-export default Navbar;
+export default Navbar

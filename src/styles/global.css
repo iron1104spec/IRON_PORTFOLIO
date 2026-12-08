@@ -1,0 +1,24 @@
+/* =========================================
+   GLOBAL BACKGROUND VIDEO
+   ========================================= */
+
+.global-bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; 
+  z-index: -999; /* Pinakalikod */
+  pointer-events: none; /* Para di ma-block yung mouse clicks */
+  opacity: 0.4; /* Adjust mo to: 0.2 (madilim) to 0.8 (maliwanag) */
+}
+
+/* Siguraduhin na transparent yung wrapper ng App mo */
+.page-opening,
+.page-entered {
+  background-color: transparent !important;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}

@@ -101,13 +101,14 @@ function About() {
     >
       <div className="about-container">
 
-        {/* LEFT: INTERACTIVE 3D PHONE */}
+        {/* LEFT: ORIGINAL INTERACTIVE 3D PHONE */}
         <div className="about-visual">
           <Phone3D />
         </div>
 
         {/* RIGHT: ABOUT ARRONE */}
         <div className="about-content">
+
           <p className="about-label">
             03 / GET TO KNOW ME
           </p>
@@ -123,22 +124,22 @@ function About() {
           </p>
 
           <p className="about-description">
-            I'm a creative individual who enjoys exploring
-            ideas, experimenting with visuals, and turning
-            simple concepts into meaningful experiences.
-            I'm always curious, always learning, and always
-            looking for new ways to express creativity.
+            I'm a student, video editor, and aspiring digital creative
+            from the Philippines, passionate about turning ideas into
+            engaging visual stories.
           </p>
 
           <p className="about-description">
-            For me, creativity isn't just about making
-            something look good. It's about telling stories,
-            expressing ideas, and creating something that
-            people can connect with.
+            I enjoy exploring different editing styles, experimenting
+            with visuals, and finding creative ways to bring concepts
+            to life. Through every project, I aim to create work that
+            not only looks good but also communicates a story and
+            leaves an impression.
           </p>
 
           {/* CREATIVE SPACE */}
           <div className="creative-space">
+
             <p className="creative-space-label">
               MY CREATIVE SPACE
             </p>
@@ -151,6 +152,7 @@ function About() {
                 </div>
               ))}
             </div>
+
           </div>
 
         </div>

@@ -4,26 +4,26 @@ import { createPortal } from "react-dom";
 const projects = [
   {
     title: "VLOG",
+    format: "VLOG", 
     file: "/videos/vlog.mp4",
-    
     className: "project-portrait project-left",
   },
   {
     title: "MULTO",
-    file: "/videos/multo.mp4",
-   
+    format: "SHORT FILM",
+    file: "/videos/multo.mp4", 
     className: "project-landscape project-top",
   },
   {
     title: "BIT King and Queen",
+    format: "DOCUMENTARY",
     file: "/videos/bit.mp4",
-    
     className: "project-landscape project-bottom",
   },
   {
     title: "TIKTALK",
+    format: "TALK SHOW",
     file: "/videos/tiktalk.mp4",
-  
     className: "project-portrait project-right",
   },
 ];
@@ -32,7 +32,6 @@ function Projects() {
   const [activeVideo, setActiveVideo] = useState(null);
   const scrollPosition = useRef(0);
 
-  // BAGONG DAGDAG: Para sa scroll animation
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -41,10 +40,10 @@ function Projects() {
       (entries) => {
         if (entries[0].isIntersecting) {
           setIsVisible(true);
-          observer.disconnect(); // I-disconnect pag nakita na para isang beses lang mag-animate
+          observer.disconnect(); 
         }
       },
-      { threshold: 0.2 } // Mag-trigger kapag 20% ng section ay nakikita na
+      { threshold: 0.2 } 
     );
 
     if (sectionRef.current) {
@@ -113,22 +112,19 @@ function Projects() {
     };
   }, [activeVideo]);
 
-  // OPEN VIDEO
   const openVideo = (project) => {
     scrollPosition.current = window.scrollY;
     setActiveVideo(project);
   };
 
-  // CLOSE VIDEO
   const closeVideo = () => {
     setActiveVideo(null);
   };
 
   return (
-    // IDINAGDAG: ref={sectionRef} at dynamic class para sa animation
     <section 
       className={`projects-section ${isVisible ? "is-visible" : ""}`} 
-      id="projects"
+      id="work" 
       ref={sectionRef}
     >
 
@@ -136,10 +132,9 @@ function Projects() {
         <div className="heading-left">
           <p className="section-label">02 / SELECTED WORKS</p>
 
+          {/* BINAGO: Inalis yung <br /> para maging isang linya */}
           <h2>
-            MY CREATIVE
-            <br />
-            <span>PROJECTS.</span>
+            MY CREATIVE <span>PROJECTS.</span>
           </h2>
         </div>
 
@@ -172,7 +167,7 @@ function Projects() {
 
             <div className="project-overlay">
               <span className="project-format">
-                {project.format}
+                {project.format} 
               </span>
 
               <span className="project-title">

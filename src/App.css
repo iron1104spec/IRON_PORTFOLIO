@@ -1,15 +1,8 @@
-
 /* =========================================
    ARRONE — CREATIVE PORTFOLIO
-   BLACK / RED / CINEMATIC EDITORIAL
 ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap');
-
-
-/* =========================================
-   01 — GLOBAL SETTINGS
-========================================= */
 
 :root {
   --black: #080808;
@@ -26,26 +19,21 @@
   box-sizing: border-box;
 }
 
+/* =========================================
+   SMOOTH SCROLLING & BASE SETUP
+========================================= */
+
 html {
   scroll-behavior: smooth;
-  background: var(--black);
+  scroll-padding-top: 85px;
 }
 
-body {
+body, #root {
+  background: transparent !important;
   width: 100%;
-  min-width: 320px;
   min-height: 100vh;
-  background: var(--black);
   color: var(--white);
   font-family: 'Manrope', sans-serif;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  text-align: left;
 }
 
 a {
@@ -57,9 +45,46 @@ button {
   font-family: inherit;
 }
 
+/* =========================================
+   GLOBAL BACKGROUNDS (VIDEO & GRID)
+========================================= */
+
+.global-bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.6;
+  background-color: #000;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 100%);
+}
+
+.page-opening, .page-entered {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  min-height: 100vh;
+}
 
 /* =========================================
-   02 — FRONT PAGE / OPENING SCREEN
+   FRONT PAGE (OPENING SCREEN)
 ========================================= */
 
 .front-page {
@@ -67,20 +92,18 @@ button {
   height: 100vh;
   height: 100svh;
   min-height: 600px;
-
   position: relative;
   overflow: hidden;
   isolation: isolate;
-
   background:
     radial-gradient(
-      ellipse at 65% 45%,
-      rgba(198, 40, 40, 0.15),
-      transparent 42%
+      ellipse at 65% 42%,
+      rgba(198, 40, 40, 0.12),
+      transparent 45%
     ),
     radial-gradient(
       ellipse at 15% 85%,
-      rgba(198, 40, 40, 0.06),
+      rgba(198, 40, 40, 0.05),
       transparent 35%
     ),
     linear-gradient(
@@ -92,88 +115,48 @@ button {
       rgba(255, 255, 255, 0.07) 95%,
       transparent 95.1%
     ),
-    linear-gradient(
-      120deg,
-      #080808,
-      #111111 65%,
-      #080808
-    );
+    transparent !important;
 }
 
-
-/* =========================================
-   03 — FILM GRAIN TEXTURE
-========================================= */
-
 .front-page::before {
-  content: '';
-
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 4;
-
   pointer-events: none;
-  opacity: 0.12;
-
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  opacity: 0.10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 
-
-/* =========================================
-   04 — ANIMATED RED AMBIENT LIGHT
-========================================= */
-
 .front-page::after {
-  content: '';
-
+  content: "";
   position: absolute;
-
   width: 65vw;
   height: 65vw;
-
   max-width: 850px;
   max-height: 850px;
-
   top: 5%;
   left: 30%;
-
   background: radial-gradient(
     circle,
-    rgba(198, 40, 40, 0.16) 0%,
-    rgba(198, 40, 40, 0.06) 35%,
+    rgba(198, 40, 40, 0.13),
+    rgba(198, 40, 40, 0.04) 40%,
     transparent 70%
   );
-
-  filter: blur(45px);
-
+  filter: blur(55px);
   pointer-events: none;
   z-index: 0;
-
   animation: ambientMove 12s ease-in-out infinite alternate;
 }
 
 @keyframes ambientMove {
-  0% {
-    transform: translate(-5%, -3%) scale(0.9);
-    opacity: 0.6;
-  }
-
-  100% {
-    transform: translate(12%, 8%) scale(1.15);
-    opacity: 1;
-  }
+  0% { transform: translate(-5%, -3%) scale(0.9); opacity: 0.6; }
+  100% { transform: translate(12%, 8%) scale(1.15); opacity: 1; }
 }
-
-
-/* =========================================
-   05 — FLOATING PARTICLES
-========================================= */
 
 .front-page .particles {
   position: absolute;
   inset: 0;
-
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
@@ -182,91 +165,46 @@ button {
 .front-page .particles span {
   position: absolute;
   bottom: -20px;
-
   width: 3px;
   height: 3px;
-
   border-radius: 50%;
-
   background: rgba(220, 65, 65, 0.8);
-
-  box-shadow:
-    0 0 12px rgba(198, 40, 40, 0.8);
-
+  box-shadow: 0 0 12px rgba(198, 40, 40, 0.8);
   animation: floatParticle 12s linear infinite;
 }
 
-.front-page .particles span:nth-child(1) {
-  left: 15%;
-  animation-delay: 0s;
-}
-
-.front-page .particles span:nth-child(2) {
-  left: 35%;
-  animation-delay: 3s;
-}
-
-.front-page .particles span:nth-child(3) {
-  left: 55%;
-  animation-delay: 6s;
-}
-
-.front-page .particles span:nth-child(4) {
-  left: 75%;
-  animation-delay: 2s;
-}
-
-.front-page .particles span:nth-child(5) {
-  left: 90%;
-  animation-delay: 8s;
-}
+.front-page .particles span:nth-child(1) { left: 15%; animation-delay: 0s; }
+.front-page .particles span:nth-child(2) { left: 35%; animation-delay: 3s; }
+.front-page .particles span:nth-child(3) { left: 55%; animation-delay: 6s; }
+.front-page .particles span:nth-child(4) { left: 75%; animation-delay: 2s; }
+.front-page .particles span:nth-child(5) { left: 90%; animation-delay: 8s; }
 
 @keyframes floatParticle {
-  0% {
-    transform: translateY(0) scale(0.5);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 0.7;
-  }
-
-  85% {
-    opacity: 0.5;
-  }
-
-  100% {
-    transform: translateY(-100vh) scale(1.2);
-    opacity: 0;
-  }
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
 }
 
-
-/* =========================================
-   06 — TOP BRANDING
-========================================= */
+/* HEADER */
 
 .front-top {
   position: absolute;
   top: 0;
   left: 0;
-
   width: 100%;
   padding: 30px 5%;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   z-index: 10;
 }
 
 .front-logo {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 5px;
-
   color: var(--white);
 }
 
@@ -275,325 +213,228 @@ button {
 }
 
 .front-label {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-
-  color: #777777;
+  color: #999;
 }
 
-
-/* =========================================
-   07 — FRONT HERO SECTION
-========================================= */
+/* HERO CANVAS */
 
 .front-hero {
   position: absolute;
-  inset: 90px 0 85px;
-
-  overflow: hidden;
+  inset: 95px 0 85px;
+  overflow: visible;
 }
 
-
-/* =========================================
-   08 — PORTFOLIO TYPOGRAPHY
-========================================= */
+/* BACKGROUND TYPOGRAPHY */
 
 .front-hero .background-name {
   position: absolute;
-
-  top: 38%;
+  top: 39%;
   left: 50%;
-
   transform: translate(-50%, -50%);
-
   width: 100%;
-
   text-align: center;
   white-space: nowrap;
-
-  font-family: 'Anton', sans-serif;
-  font-size: 24vw;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(180px, 29vw, 420px);
   font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -1vw;
-
+  line-height: 0.85;
+  letter-spacing: -0.055em;
   color: var(--red);
-  opacity: 0.78;
-
+  opacity: 0.82;
   z-index: 1;
   pointer-events: none;
 }
 
-
-/* TEXT ENTRANCE + BREATHING EFFECT */
-
-.page-opening .front-hero .background-name {
-  animation:
-    revealText 1.1s ease both,
-    textBreath 8s 1.1s ease-in-out infinite alternate;
-}
-
-@keyframes revealText {
-  from {
-    opacity: 0;
-    letter-spacing: 0;
-  }
-
-  to {
-    opacity: 0.78;
-    letter-spacing: -1vw;
-  }
-}
-
-@keyframes textBreath {
-  from {
-    filter: brightness(0.9);
-  }
-
-  to {
-    filter: brightness(1.08);
-  }
-}
-
-
-/* =========================================
-   09 — PORTRAIT
-========================================= */
+/* PORTRAIT */
 
 .front-hero .portrait {
   position: absolute;
   z-index: 3;
-
   left: 50%;
-  bottom: -15%;
-
+  bottom: -22%;
   transform: translateX(-50%);
-
-  width: 110%;
+  width: min(100%, 1050px);
   height: 130%;
-
   display: flex;
   justify-content: center;
   align-items: flex-end;
-
   pointer-events: none;
 }
 
 .front-hero .portrait img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   object-position: bottom center;
-
-  filter:
-    drop-shadow(0 15px 35px rgba(198, 40, 40, 0.28));
-
-  -webkit-mask-image:
-    linear-gradient(to bottom, black 80%, transparent 100%);
-
-  mask-image:
-    linear-gradient(to bottom, black 80%, transparent 100%);
+  filter: drop-shadow(0 15px 35px rgba(198, 40, 40, 0.22));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 68%,
+    rgba(0, 0, 0, 0.85) 80%,
+    rgba(0, 0, 0, 0.4) 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 68%,
+    rgba(0, 0, 0, 0.85) 80%,
+    rgba(0, 0, 0, 0.4) 91%,
+    transparent 100%
+  );
 }
 
-
-/* PORTRAIT ENTRANCE */
-
-.page-opening .front-hero .portrait {
-  animation: revealPortrait 1.2s 0.2s ease both;
-}
-
-@keyframes revealPortrait {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 35px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-
-/* PORTRAIT FLOATING EFFECT */
-
-.front-hero .portrait img {
-  animation: portraitFloat 7s 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes portraitFloat {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-9px);
-  }
-}
-
-
-/* =========================================
-   10 — MINIMAL INTRODUCTION
-========================================= */
+/* INTRODUCTION */
 
 .front-intro {
   position: absolute;
   z-index: 5;
-
   left: 5%;
-  bottom: 35px;
-
-  max-width: 340px;
+  bottom: 45px;
+  max-width: 400px;
 }
 
 .front-intro p {
   color: var(--red);
-
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 3px;
-
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .front-intro h2 {
-  font-family: 'Playfair Display', serif;
-
-  font-size: clamp(23px, 2.5vw, 34px);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 2.6vw, 36px);
   font-weight: 400;
   font-style: italic;
-  line-height: 1.2;
-
+  line-height: 1.25;
   color: var(--white);
 }
 
-
 /* =========================================
-   11 — BOTTOM BAR
+   FOOTER & ENTER BUTTON (PURE SEAMLESS)
 ========================================= */
 
 .front-bottom {
   position: absolute;
   z-index: 10;
-
-  bottom: 0;
+  bottom: 30px; 
   left: 0;
-
   width: 100%;
-  min-height: 75px;
-
-  padding: 15px 5%;
-
+  min-height: 85px;
+  padding: 0 8%; 
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  
+  background: transparent; 
+  border: none;
+  box-shadow: none;
 }
 
-.front-bottom > span {
-  color: #777777;
-
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-
-/* =========================================
-   12 — ENTER PORTFOLIO BUTTON
-========================================= */
-
-.enter-button {
-  padding: 14px 22px;
-
+.front-bottom-left {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 40px;
+}
 
+.front-bottom-left > span {
+  color: #888;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); 
+}
+
+.front-bottom-left .indicator {
+  color: var(--muted);
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.enter-button {
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
   color: var(--white);
   background: var(--red);
-
   border: 1px solid var(--red);
-
-  font-size: 10px;
+  border-radius: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.5px;
-
+  letter-spacing: 2px;
   cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 15px rgba(198, 40, 40, 0.2);
 }
 
 .enter-button span {
-  font-size: 17px;
-  transition: transform 0.3s ease;
+  font-size: 16px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .enter-button:hover {
   background: transparent;
   color: var(--white);
-
+  gap: 28px;
   transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(198, 40, 40, 0.4);
+  border-color: var(--red);
 }
 
 .enter-button:hover span {
-  transform: translate(3px, -3px);
+  transform: translate(4px, -4px);
 }
 
-
-/* =========================================
-   13 — FRONT PAGE ENTRANCE ANIMATIONS
-========================================= */
-
-.page-opening .front-logo,
-.page-opening .front-label {
-  animation: fadeDown 0.8s ease both;
-}
-
-.page-opening .front-intro,
-.page-opening .enter-button {
-  animation: fadeUp 0.9s 0.5s ease both;
-}
-
+/* KEYFRAMES (Nandito pa rin para hindi mag-error, pero walang gumagamit sa CSS) */
 @keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes revealText {
+  from { opacity: 0; letter-spacing: 0; }
+  to { opacity: 0.82; letter-spacing: -0.055em; }
+}
+
+@keyframes textBreath {
+  from { filter: brightness(0.9); }
+  to { filter: brightness(1.08); }
+}
+
+@keyframes revealPortrait {
+  from { opacity: 0; transform: translate(-50%, 35px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes portraitFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-9px); }
+}
 
 /* =========================================
-   14 — HOME PAGE
+   HOME PAGE & NAVBAR
 ========================================= */
 
 .home-page {
   width: 100%;
   min-height: 100vh;
-  background: var(--black);
+  background: transparent !important;
 }
 
 .page-entered {
@@ -601,302 +442,147 @@ button {
 }
 
 @keyframes homeReveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-
-/* =========================================
-   15 — NAVIGATION BAR
-========================================= */
 
 .navbar {
   width: 100%;
   height: 75px;
-
   padding: 0 5%;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  position: relative;
-  z-index: 10;
-
-  background: var(--black);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #080808;
   border-bottom: 1px solid var(--gray);
 }
 
 .logo {
   font-family: 'Space Grotesk', sans-serif;
-
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 3px;
-
   color: var(--white) !important;
 }
+.logo span { color: var(--red); }
 
-.logo span {
-  color: var(--red);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-}
-
-.nav-links a {
-  color: var(--muted) !important;
-
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-
-  transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-  color: var(--red) !important;
-}
+.nav-links { display: flex; align-items: center; gap: 35px; }
+.nav-links a { color: var(--muted) !important; font-size: 11px; font-weight: 700; letter-spacing: 1px; transition: color 0.3s ease; }
+.nav-links a:hover { color: var(--red) !important; }
 
 .nav-cta {
   padding: 12px 20px;
-
   color: var(--white) !important;
-
   border: 1px solid var(--red);
-
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
-
   transition: all 0.3s ease;
 }
-
-.nav-cta:hover {
-  background: var(--red);
-}
-
+.nav-cta:hover { background: var(--red); }
 
 /* =========================================
-   16 — HOME HERO SECTION
+   HOME HERO SECTION
 ========================================= */
 
 .hero-section {
-  width: 100%;
-  min-height: 780px;
-
+  width: 100%; min-height: 780px;
   padding: 25px 5% 18px;
-
-  position: relative;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 65% 45%,
-      rgba(198, 40, 40, 0.16),
-      transparent 42%
-    ),
-    linear-gradient(
-      120deg,
-      #080808,
-      #111111 65%,
-      #080808
-    );
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 65% 45%, rgba(198, 40, 40, 0.16), transparent 42%), transparent !important;
 }
 
-.hero-content {
-  width: 100%;
-  min-height: 700px;
-
-  position: relative;
-
-  display: flex;
-  align-items: stretch;
-
-  margin-top: 30px;
-}
-
-
-/* HOME HERO TYPOGRAPHY */
+.hero-content { width: 100%; min-height: 700px; position: relative; display: flex; align-items: stretch; margin-top: 30px; }
 
 .hero-content .background-name {
-  position: absolute;
-
-  top: 80px;
-  left: 0;
-
-  width: 100%;
-
-  text-align: center;
-  white-space: nowrap;
-
-  font-family: 'Anton', sans-serif;
-
-  font-size: 26vw;
-  letter-spacing: -1vw;
-  font-weight: 400;
-  line-height: 0.8;
-
-  color: var(--red);
-  opacity: 0.7;
-
-  z-index: 1;
-  pointer-events: none;
+  position: absolute; top: 80px; left: 0;
+  width: 100%; text-align: center; white-space: nowrap;
+  font-family: 'Anton', sans-serif; font-size: 26vw; letter-spacing: -1vw; font-weight: 400; line-height: 0.8;
+  color: var(--red); opacity: 0.7; z-index: 1; pointer-events: none;
 }
 
-
-/* HOME HERO PORTRAIT */
-
 .hero-content .portrait {
-  position: absolute;
-  z-index: 3;
-
-  left: 50%;
-  bottom: -15%;
-
-  transform: translateX(-50%);
-
-  width: 110%;
-  height: 130%;
-
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-
-  pointer-events: none;
+  position: absolute; z-index: 3; left: 50%; bottom: -15%; transform: translateX(-50%);
+  width: 110%; height: 130%; display: flex; justify-content: center; align-items: flex-end; pointer-events: none;
 }
 
 .hero-content .portrait img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: bottom center;
-
-  filter:
-    drop-shadow(0 15px 35px rgba(198, 40, 40, 0.4));
-
-  -webkit-mask-image:
-    linear-gradient(to bottom, black 80%, transparent 100%);
-
-  mask-image:
-    linear-gradient(to bottom, black 80%, transparent 100%);
+  width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 15px 35px rgba(198, 40, 40, 0.4));
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 }
-
-
-/* HOME HERO BOTTOM INFORMATION */
 
 .hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  position: relative;
-  z-index: 5;
-
-  padding-top: 18px;
-
-  border-top: 1px solid #333333;
-
-  font-size: 9px;
-  letter-spacing: 1px;
-
-  color: #777777;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 5; padding-top: 18px;
+  border-top: 1px solid #333333; font-size: 9px; letter-spacing: 1px; color: #777777;
 }
 
-
 /* =========================================
-   17 — OTHER PAGE SECTIONS
+   OTHER PAGE SECTIONS
 ========================================= */
 
 .placeholder-section {
-  width: 100%;
-  min-height: 350px;
-
+  width: 100%; min-height: 350px;
   padding: 90px 5%;
-
   border-top: 1px solid #252525;
-  background: var(--black);
+  background: transparent !important;
 }
 
-.placeholder-section p {
-  color: var(--red);
-
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-.placeholder-section h2 {
-  font-family: 'Space Grotesk', sans-serif;
-
-  font-size: clamp(35px, 6vw, 65px);
-
-  color: var(--white);
-}
-
+.placeholder-section p { color: var(--red); font-size: 12px; margin-bottom: 15px; }
+.placeholder-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(35px, 6vw, 65px); color: var(--white); }
 
 /* =========================================
-   18 — TABLET RESPONSIVE
+   RESPONSIVE & ACCESSIBILITY
 ========================================= */
 
-@media (max-width: 1024px) {
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
-  .front-hero .background-name {
-    font-size: 25vw;
+/* =========================================
+   FRONT PAGE RESPONSIVE
+========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .front-page .front-hero .background-name {
+    font-size: 26vw;
   }
 
   .front-hero .portrait {
-    width: 115%;
-    height: 120%;
-  }
-
-  .nav-links {
-    gap: 20px;
-  }
-
-  .hero-section {
-    min-height: 700px;
-  }
-
-  .hero-content {
-    min-height: 600px;
-  }
-
-  .hero-content .background-name {
-    font-size: 24vw;
-    letter-spacing: -0.8vw;
-  }
-
-  .hero-content .portrait {
     width: 100%;
-    height: 120%;
-    bottom: -10%;
+    height: 110%;
+  }
+
+  .front-intro h2 {
+    font-size: clamp(22px, 2.2vw, 30px);
+  }
+
+  .enter-button {
+    padding: 14px 24px;
+    gap: 20px;
+    font-size: 10px;
   }
 }
 
-
-/* =========================================
-   19 — MOBILE RESPONSIVE
-========================================= */
-
+/* MOBILE */
 @media (max-width: 768px) {
-
   .front-page {
-    min-height: 600px;
+    min-height: 500px;
   }
 
   .front-top {
-    padding: 24px 6%;
+    padding: 25px 6%;
   }
 
   .front-logo {
@@ -905,18 +591,98 @@ button {
   }
 
   .front-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .front-hero {
+    inset: 85px 0 80px;
+  }
+
+  .front-page .front-hero .background-name {
+    font-size: 24vw;
+    letter-spacing: -0.5vw;
+    top: 42%;
+  }
+
+  .front-hero .portrait {
+    width: 115%;
+    height: 115%;
+    bottom: -8%;
+  }
+
+  .front-intro {
+    left: 6%;
+    bottom: 30px;
+    max-width: 280px;
+  }
+
+  .front-intro p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .front-intro h2 {
+    font-size: clamp(18px, 4.5vw, 24px);
+    line-height: 1.2;
+  }
+
+  .front-bottom {
+    bottom: 20px;
+    padding: 0 8%;
+    min-height: 70px;
+  }
+
+  .front-bottom-left {
+    gap: 20px;
+  }
+
+  .front-bottom-left > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .enter-button {
+    padding: 12px 20px;
+    gap: 15px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .enter-button span {
+    font-size: 14px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .front-page {
+    min-height: 450px;
+  }
+
+  .front-top {
+    padding: 20px 5%;
+  }
+
+  .front-logo {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .front-label {
     font-size: 7px;
     letter-spacing: 1px;
   }
 
   .front-hero {
-    inset: 85px 0 100px;
+    inset: 75px 0 70px;
   }
 
-  .front-hero .background-name {
-    top: 35%;
-    font-size: 26vw;
+  .front-page .front-hero .background-name {
+    font-size: 24vw;
     letter-spacing: -1vw;
+    top: 40%;
   }
 
   .front-hero .portrait {
@@ -926,137 +692,52 @@ button {
   }
 
   .front-intro {
-    left: 6%;
+    left: 5%;
     bottom: 20px;
-    max-width: 230px;
+    max-width: 220px;
   }
 
   .front-intro p {
     font-size: 8px;
-    margin-bottom: 7px;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
   }
 
   .front-intro h2 {
-    font-size: 23px;
+    font-size: 16px;
+    line-height: 1.2;
   }
 
+  /* Footer stacks on very small screens */
   .front-bottom {
-    min-height: 85px;
-    padding: 12px 6%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 8%;
+    min-height: 120px;
+    text-align: center;
   }
 
-  .front-bottom > span {
-    font-size: 7px;
-    letter-spacing: 0.7px;
+  .front-bottom-left {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .front-bottom-left > span {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .enter-button {
-    padding: 12px 13px;
-    gap: 8px;
-
-    font-size: 8px;
-    letter-spacing: 0.8px;
+    padding: 14px;
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
-  .navbar {
-    height: 65px;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .hero-section {
-    min-height: 600px;
-  }
-
-  .hero-content {
-    min-height: 500px;
-  }
-
-  .hero-content .background-name {
-    top: 120px;
-    font-size: 26vw;
-    letter-spacing: -1vw;
-  }
-
-  .hero-content .portrait {
-    bottom: -5%;
-    width: 120%;
-    height: 100%;
-  }
-
-  .hero-bottom {
-    font-size: 8px;
-  }
-}
-
-
-/* =========================================
-   20 — SMALL MOBILE
-========================================= */
-
-@media (max-width: 420px) {
-
-  .front-label {
-    font-size: 6px;
-  }
-
-  .front-hero .background-name {
-    top: 32%;
-    font-size: 27vw;
-  }
-
-  .front-hero .portrait {
-    width: 135%;
-    height: 100%;
-  }
-
-  .front-intro {
-    max-width: 190px;
-  }
-
-  .front-intro h2 {
-    font-size: 20px;
-  }
-
-  .front-bottom > span:last-child {
-    display: none;
-  }
-
-  .hero-content .background-name {
-    font-size: 28vw;
-    top: 100px;
-  }
-
-  .hero-content .portrait {
-    width: 130%;
-    height: 90%;
-  }
-
-  .hero-bottom {
-    gap: 8px;
-    font-size: 7px;
-
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-
-/* =========================================
-   21 — ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  .enter-button span {
+    font-size: 14px;
   }
 }

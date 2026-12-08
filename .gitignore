@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -7,6 +8,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
@@ -22,5 +24,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Unnecessary videos
 public/videos/panaginip.mp4
+public/videos/desktop.ini
+public/videos/video6102750104974795801.mp4
+public/videos/video6102750104974795806.mp4
+
+# Unnecessary shortcuts
 Excel.lnk
