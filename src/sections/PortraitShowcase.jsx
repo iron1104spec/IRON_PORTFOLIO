@@ -24,16 +24,11 @@ function PortraitShowcase() {
     };
 
     window.addEventListener("resize", handleResize);
-
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const cardSpacing =
-    viewportWidth <= 480
-      ? 82
-      : viewportWidth <= 900
-      ? 95
-      : 105;
+    viewportWidth <= 480 ? 82 : viewportWidth <= 900 ? 95 : 105;
 
   // NAVIGATION
   const nextProject = () => {
@@ -52,15 +47,12 @@ function PortraitShowcase() {
 
     dragStartX.current = event.clientX;
     suppressClick.current = false;
-
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerUp = (event) => {
     if (dragStartX.current === null) return;
 
     const distance = dragStartX.current - event.clientX;
-
     dragStartX.current = null;
 
     if (Math.abs(distance) > 45) {
@@ -86,60 +78,26 @@ function PortraitShowcase() {
     }
   };
 
-  const handleCardClick = (index, project, isActive) => {
-    if (isActive) {
-      setActiveVideo(project);
-    } else {
-      setActiveIndex(index);
-    }
-  };
-
-  // LAZY LOAD AND AUTOPLAY VISIBLE PREVIEWS
+  // ALL VIDEO PREVIEWS
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
 
-    const videos = stage.querySelectorAll("video[data-src]");
+    const videos = stage.querySelectorAll("video");
 
-    if (!("IntersectionObserver" in window)) {
-      videos.forEach((video) => {
-        video.src = video.dataset.src;
-        video.load();
-        video.play().catch(() => {});
-      });
-
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-
-          if (entry.isIntersecting) {
-            if (!video.src) {
-              video.src = video.dataset.src;
-              video.load();
-            }
-
-            if (!activeVideo) {
-              video.play().catch(() => {});
-            }
-          } else {
-            video.pause();
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "100px",
+    videos.forEach((video) => {
+      if (activeVideo) {
+        video.pause();
+        return;
       }
-    );
 
-    videos.forEach((video) => observer.observe(video));
+      video.play().catch(() => {});
+    });
 
-    return () => observer.disconnect();
-  }, [activeIndex, activeVideo]);
+    return () => {
+      videos.forEach((video) => video.pause());
+    };
+  }, [activeVideo]);
 
   // CLOSE MODAL WITH ESCAPE
   useEffect(() => {
@@ -152,7 +110,6 @@ function PortraitShowcase() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeVideo]);
 
@@ -197,19 +154,14 @@ function PortraitShowcase() {
 
             if (Math.abs(offset) > 3) return null;
 
-            const scale = Math.max(
-              0.76,
-              1 - Math.abs(offset) * 0.08
-            );
-
+            const scale = Math.max(0.76, 1 - Math.abs(offset) * 0.08);
             const isActive = offset === 0;
 
             return (
               <button
                 key={project.id}
-                className={`portrait-card ${
-                  isActive ? "is-active" : ""
-                }`}
+                type="button"
+                className={`portrait-card ${isActive ? "is-active" : ""}`}
                 data-offset={offset}
                 style={{
                   "--translate-x": `${offset * cardSpacing}%`,
@@ -222,21 +174,19 @@ function PortraitShowcase() {
                       : "-15deg",
                   zIndex: 10 - Math.abs(offset),
                 }}
-                onClick={() =>
-                  handleCardClick(index, project, isActive)
-                }
-                aria-label={
-                  isActive
-                    ? `Play ${project.title}`
-                    : `Select ${project.title}`
-                }
+                onClick={() => {
+                  setActiveIndex(index);
+                  setActiveVideo(project);
+                }}
+                aria-label={`Play ${project.title}`}
               >
                 <video
+                  src={project.file}
                   muted
                   loop
+                  autoPlay
                   playsInline
-                  preload="none"
-                  data-src={project.file}
+                  preload="auto"
                   draggable="false"
                 />
 
@@ -305,13 +255,15 @@ function PortraitShowcase() {
             >
               <video
                 key={activeVideo.file}
+                src={activeVideo.file}
                 controls
                 autoPlay
                 playsInline
-                preload="metadata"
-              >
-                <source src={activeVideo.file} type="video/mp4" />
-              </video>
+                preload="auto"
+                onCanPlay={(event) => {
+                  event.currentTarget.play().catch(() => {});
+                }}
+              />
 
               <p>{activeVideo.title}</p>
             </div>

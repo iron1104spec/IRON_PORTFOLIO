@@ -35,8 +35,6 @@ function LandscapeShowcase() {
 
     dragStartX.current = event.clientX;
     suppressClick.current = false;
-
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerUp = (event) => {
@@ -68,52 +66,26 @@ function LandscapeShowcase() {
     }
   };
 
-  // LAZY LOAD AND AUTOPLAY VISIBLE PREVIEWS
+  // ALL VIDEO PREVIEWS
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
 
-    const videos = stage.querySelectorAll("video[data-src]");
+    const videos = stage.querySelectorAll("video");
 
-    if (!("IntersectionObserver" in window)) {
-      videos.forEach((video) => {
-        video.src = video.dataset.src;
-        video.load();
-        video.play().catch(() => {});
-      });
-
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
-
-          if (entry.isIntersecting) {
-            if (!video.src) {
-              video.src = video.dataset.src;
-              video.load();
-            }
-
-            if (!activeVideo) {
-              video.play().catch(() => {});
-            }
-          } else {
-            video.pause();
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "100px",
+    videos.forEach((video) => {
+      if (activeVideo) {
+        video.pause();
+        return;
       }
-    );
 
-    videos.forEach((video) => observer.observe(video));
+      video.play().catch(() => {});
+    });
 
-    return () => observer.disconnect();
-  }, [activeIndex, activeVideo]);
+    return () => {
+      videos.forEach((video) => video.pause());
+    };
+  }, [activeVideo]);
 
   // CLOSE MODAL WITH ESCAPE
   useEffect(() => {
@@ -177,6 +149,7 @@ function LandscapeShowcase() {
             return (
               <button
                 key={project.id}
+                type="button"
                 className={`landscape-card ${
                   isActive ? "is-active" : ""
                 }`}
@@ -192,19 +165,18 @@ function LandscapeShowcase() {
                   zIndex: 10 - Math.abs(offset),
                 }}
                 onClick={() => {
-                  if (isActive) {
-                    setActiveVideo(project);
-                  } else {
-                    setActiveIndex(index);
-                  }
+                  setActiveIndex(index);
+                  setActiveVideo(project);
                 }}
+                aria-label={`Play ${project.title}`}
               >
                 <video
+                  src={project.file}
                   muted
                   loop
+                  autoPlay
                   playsInline
-                  preload="none"
-                  data-src={project.file}
+                  preload="auto"
                   draggable="false"
                 />
 
@@ -273,13 +245,15 @@ function LandscapeShowcase() {
             >
               <video
                 key={activeVideo.file}
+                src={activeVideo.file}
                 controls
                 autoPlay
                 playsInline
-                preload="metadata"
-              >
-                <source src={activeVideo.file} type="video/mp4" />
-              </video>
+                preload="auto"
+                onCanPlay={(event) => {
+                  event.currentTarget.play().catch(() => {});
+                }}
+              />
 
               <p>{activeVideo.title}</p>
             </div>
