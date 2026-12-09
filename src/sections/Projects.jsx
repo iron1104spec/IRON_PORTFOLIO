@@ -30,47 +30,6 @@ const projects = [
 ];
 
 /* =========================================
-   PROJECT PREVIEW VIDEO
-========================================= */
-
-function PreviewVideo({ src }) {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const playVideo = () => {
-      video.play().catch(() => {});
-    };
-
-    if (video.readyState >= 2) {
-      playVideo();
-    } else {
-      video.addEventListener("loadeddata", playVideo);
-    }
-
-    return () => {
-      video.removeEventListener("loadeddata", playVideo);
-      video.pause();
-    };
-  }, [src]);
-
-  return (
-    <video
-      ref={videoRef}
-      src={src}
-      muted
-      loop
-      autoPlay
-      playsInline
-      preload="auto"
-      draggable="false"
-    />
-  );
-}
-
-/* =========================================
    MODAL VIDEO PLAYER
 ========================================= */
 
@@ -98,7 +57,7 @@ function ModalVideoPlayer({ src, videoRef }) {
         playsInline
         muted
         controls
-        preload="auto"
+        preload="metadata"
         onCanPlay={(event) => {
           event.currentTarget.play().catch(() => {});
         }}
@@ -119,12 +78,11 @@ function ModalVideoPlayer({ src, videoRef }) {
 
 function Projects() {
   const [activeVideo, setActiveVideo] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   const scrollPosition = useRef(0);
   const modalVideoRef = useRef(null);
   const previewRefs = useRef([]);
-
-  const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
   // SECTION VISIBILITY
@@ -152,18 +110,18 @@ function Projects() {
     return () => observer.disconnect();
   }, []);
 
-  // PAUSE PREVIEWS WHEN MODAL OPENS
+  // CONTROL PREVIEW PLAYBACK
   useEffect(() => {
-    previewRefs.current.forEach((video) => {
-      if (!video) return;
+    const videos = previewRefs.current.filter(Boolean);
 
-      if (activeVideo) {
+    videos.forEach((video) => {
+      if (activeVideo || !isVisible) {
         video.pause();
       } else {
         video.play().catch(() => {});
       }
     });
-  }, [activeVideo]);
+  }, [activeVideo, isVisible]);
 
   // LOCK SCROLL WHEN VIDEO IS OPEN
   useLayoutEffect(() => {
@@ -288,7 +246,7 @@ function Projects() {
               loop
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
               draggable="false"
             />
 
@@ -336,7 +294,7 @@ function Projects() {
             </div>
           </div>,
           document.body
-        )}npm run build
+        )}
     </section>
   );
 }
