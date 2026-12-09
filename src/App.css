@@ -740,4 +740,62 @@ body::before {
   .enter-button span {
     font-size: 14px;
   }
+
+
+/* =========================================
+   ARRONE — MOBILE NAVBAR FIX
+========================================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 65px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    flex: 1;
+    justify-content: flex-end;
+    gap: clamp(8px, 2.5vw, 16px);
+    min-width: 0;
+  }
+
+  .nav-links a {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 0 11px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-links {
+    gap: 7px;
+  }
+
+  .nav-links a {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+}
+
 }

@@ -152,7 +152,6 @@ function FrontPage({ onEnter }) {
       <footer className="front-bottom">
         <div className="front-bottom-left">
           <span>BASED IN THE PHILIPPINES</span>
-          <span className="indicator">01 / 02</span>
         </div>
 
         <button className="enter-button" onClick={handleEnter} disabled={isLeaving}>

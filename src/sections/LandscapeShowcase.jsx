@@ -2,21 +2,23 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-const projects = Array.from({ length: 14 }, (_, index) => index + 1)
-  .filter((number) => number !== 8)
-  .map((number) => ({
+const projects = Array.from({ length: 17 }, (_, index) => index + 1).map(
+  (number) => ({
     id: number,
     title: `PROJECT ${String(number).padStart(2, "0")}`,
     file: `/videos/project-${number}.mp4`,
-  }));
+  })
+);
 
 function LandscapeShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
 
+  const stageRef = useRef(null);
   const dragStartX = useRef(null);
   const suppressClick = useRef(false);
 
+  // NAVIGATION
   const nextProject = () => {
     setActiveIndex((current) => (current + 1) % projects.length);
   };
@@ -27,11 +29,13 @@ function LandscapeShowcase() {
     );
   };
 
+  // DRAG AND SWIPE
   const handlePointerDown = (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
     dragStartX.current = event.clientX;
     suppressClick.current = false;
+
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -64,6 +68,54 @@ function LandscapeShowcase() {
     }
   };
 
+  // LAZY LOAD AND AUTOPLAY VISIBLE PREVIEWS
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const videos = stage.querySelectorAll("video[data-src]");
+
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach((video) => {
+        video.src = video.dataset.src;
+        video.load();
+        video.play().catch(() => {});
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            if (!video.src) {
+              video.src = video.dataset.src;
+              video.load();
+            }
+
+            if (!activeVideo) {
+              video.play().catch(() => {});
+            }
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "100px",
+      }
+    );
+
+    videos.forEach((video) => observer.observe(video));
+
+    return () => observer.disconnect();
+  }, [activeIndex, activeVideo]);
+
+  // CLOSE MODAL WITH ESCAPE
   useEffect(() => {
     if (!activeVideo) return;
 
@@ -78,6 +130,7 @@ function LandscapeShowcase() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeVideo]);
 
+  // CALCULATE CARD POSITION
   const getOffset = (index) => {
     let offset = index - activeIndex;
 
@@ -106,6 +159,7 @@ function LandscapeShowcase() {
 
       <div className="landscape-carousel">
         <div
+          ref={stageRef}
           className="landscape-stage"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
@@ -117,16 +171,14 @@ function LandscapeShowcase() {
 
             if (Math.abs(offset) > 3) return null;
 
-            const scale = Math.max(
-              0.65,
-              1 - Math.abs(offset) * 0.12
-            );
+            const scale = Math.max(0.65, 1 - Math.abs(offset) * 0.12);
+            const isActive = offset === 0;
 
             return (
               <button
                 key={project.id}
                 className={`landscape-card ${
-                  offset === 0 ? "is-active" : ""
+                  isActive ? "is-active" : ""
                 }`}
                 style={{
                   "--translate-x": `${offset * 58}%`,
@@ -140,7 +192,7 @@ function LandscapeShowcase() {
                   zIndex: 10 - Math.abs(offset),
                 }}
                 onClick={() => {
-                  if (offset === 0) {
+                  if (isActive) {
                     setActiveVideo(project);
                   } else {
                     setActiveIndex(index);
@@ -150,18 +202,16 @@ function LandscapeShowcase() {
                 <video
                   muted
                   loop
-                  autoPlay
                   playsInline
-                  preload="metadata"
+                  preload="none"
+                  data-src={project.file}
                   draggable="false"
-                >
-                  <source src={project.file} type="video/mp4" />
-                </video>
+                />
 
                 <div className="landscape-card-overlay">
                   <span>{project.title}</span>
 
-                  {offset === 0 && (
+                  {isActive && (
                     <span className="landscape-play">▶</span>
                   )}
                 </div>
@@ -171,6 +221,7 @@ function LandscapeShowcase() {
         </div>
       </div>
 
+      {/* PREMIUM BOTTOM NAVIGATION */}
       <div className="landscape-controls">
         <button
           className="landscape-nav-button landscape-prev"
@@ -201,6 +252,7 @@ function LandscapeShowcase() {
         </button>
       </div>
 
+      {/* VIDEO MODAL */}
       {activeVideo &&
         createPortal(
           <div
@@ -224,6 +276,7 @@ function LandscapeShowcase() {
                 controls
                 autoPlay
                 playsInline
+                preload="metadata"
               >
                 <source src={activeVideo.file} type="video/mp4" />
               </video>

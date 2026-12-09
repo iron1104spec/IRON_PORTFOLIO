@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-const projects = [1, 2, 3, 4, 6, 7, 5].map((number) => ({
+const projects = [1, 2, 3, 4, 6, 7, 5, 8].map((number) => ({
   id: number,
   title: `PORTRAIT ${String(number).padStart(2, "0")}`,
   file: `/videos/p${number}.mp4`,
@@ -13,9 +13,11 @@ function PortraitShowcase() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [viewportWidth, setViewportWidth] = useState(window.innerWidth);
 
+  const stageRef = useRef(null);
   const dragStartX = useRef(null);
   const suppressClick = useRef(false);
 
+  // RESPONSIVE CARD SPACING
   useEffect(() => {
     const handleResize = () => {
       setViewportWidth(window.innerWidth);
@@ -33,6 +35,7 @@ function PortraitShowcase() {
       ? 95
       : 105;
 
+  // NAVIGATION
   const nextProject = () => {
     setActiveIndex((current) => (current + 1) % projects.length);
   };
@@ -91,6 +94,53 @@ function PortraitShowcase() {
     }
   };
 
+  // LAZY LOAD AND AUTOPLAY VISIBLE PREVIEWS
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const videos = stage.querySelectorAll("video[data-src]");
+
+    if (!("IntersectionObserver" in window)) {
+      videos.forEach((video) => {
+        video.src = video.dataset.src;
+        video.load();
+        video.play().catch(() => {});
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            if (!video.src) {
+              video.src = video.dataset.src;
+              video.load();
+            }
+
+            if (!activeVideo) {
+              video.play().catch(() => {});
+            }
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "100px",
+      }
+    );
+
+    videos.forEach((video) => observer.observe(video));
+
+    return () => observer.disconnect();
+  }, [activeIndex, activeVideo]);
+
   // CLOSE MODAL WITH ESCAPE
   useEffect(() => {
     if (!activeVideo) return;
@@ -106,6 +156,7 @@ function PortraitShowcase() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeVideo]);
 
+  // CALCULATE CARD POSITION
   const getOffset = (index) => {
     let offset = index - activeIndex;
 
@@ -122,7 +173,6 @@ function PortraitShowcase() {
 
   return (
     <section id="portrait" className="portrait-showcase">
-
       <div className="portrait-heading">
         <p className="portrait-label">04 / THE COLLECTION</p>
 
@@ -134,9 +184,8 @@ function PortraitShowcase() {
       </div>
 
       <div className="portrait-carousel">
-
-        {/* PORTRAIT PROJECT CARDS */}
         <div
+          ref={stageRef}
           className="portrait-stage"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
@@ -186,12 +235,10 @@ function PortraitShowcase() {
                   muted
                   loop
                   playsInline
-                  autoPlay
-                  preload="auto"
+                  preload="none"
+                  data-src={project.file}
                   draggable="false"
-                >
-                  <source src={project.file} type="video/mp4" />
-                </video>
+                />
 
                 <div className="portrait-card-overlay">
                   <span>{project.title}</span>
@@ -204,12 +251,10 @@ function PortraitShowcase() {
             );
           })}
         </div>
-
       </div>
 
       {/* PREMIUM BOTTOM NAVIGATION */}
       <div className="portrait-controls">
-
         <button
           className="portrait-nav-button portrait-prev"
           onClick={previousProject}
@@ -237,7 +282,6 @@ function PortraitShowcase() {
           <span className="portrait-nav-label">NEXT</span>
           <span className="portrait-nav-icon">→</span>
         </button>
-
       </div>
 
       {/* VIDEO MODAL */}
@@ -264,6 +308,7 @@ function PortraitShowcase() {
                 controls
                 autoPlay
                 playsInline
+                preload="metadata"
               >
                 <source src={activeVideo.file} type="video/mp4" />
               </video>

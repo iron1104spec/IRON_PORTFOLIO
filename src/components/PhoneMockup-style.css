@@ -1,6 +1,163 @@
-/* ================================
+/* =========================================
+   3D PHONE — BASE SETUP
+========================================= */
+
+/* 1. SCENE — nagbibigay ng perspective (depth) */
+.phone-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  perspective-origin: center center;
+  position: relative;
+}
+
+/* 2. FLOAT — vertical floating animation */
+.phone-float {
+  width: 240px;
+  height: 490px;
+  position: relative;
+  animation: phoneFloat 4s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+}
+
+@keyframes phoneFloat {
+  0%   { transform: translateY(-8px) rotateZ(-1deg); }
+  100% { transform: translateY(8px) rotateZ(1deg); }
+}
+
+/* 3. 3D — auto-rotate + preserve-3d */
+.phone-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: phoneAutoRotate 14s linear infinite;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes phoneAutoRotate {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* Habang nagda-drag — i-pause ang auto-rotate */
+.phone-3d.is-dragging {
+  animation-play-state: paused;
+  cursor: grabbing;
+  transition: none;
+}
+
+/* 4. FRONT PANEL — may screen + video */
+.phone-front {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(14px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 44px;
+  background: #000;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px #1a1a1a,
+    0 0 0 10px #2c2c2c,
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(198, 40, 40, 0.15);
+}
+
+/* Screen area — may border radius din */
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  border-radius: 44px;
+  overflow: hidden;
+  background: #000;
+}
+
+.phone-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dynamic Island */
+.phone-island {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 26px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* 5. BACK PANEL — naka-rotateY(180deg) */
+.phone-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(14px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 44px;
+  background: linear-gradient(145deg, #2a2a2a, #151515);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px #1a1a1a,
+    0 0 0 10px #2c2c2c,
+    0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+/* Camera module — upper left */
+.phone-camera {
+  position: absolute;
+  background: radial-gradient(circle at 35% 35%, #4a4a4a 0%, #0a0a0a 60%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.phone-camera::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(80, 120, 200, 0.5), transparent 70%);
+}
+
+.camera-one {
+  width: 46px;
+  height: 46px;
+  top: 22px;
+  left: 22px;
+}
+
+.camera-two {
+  width: 46px;
+  height: 46px;
+  top: 22px;
+  left: 82px;
+}
+
+.camera-three {
+  width: 46px;
+  height: 46px;
+  top: 82px;
+  left: 22px;
+}
+
+/* =========================================
    MOBILE
-================================ */
+========================================= */
 
 @media (max-width: 600px) {
   .phone-scene {
@@ -11,11 +168,41 @@
     width: 190px;
     height: 390px;
   }
+
+  .phone-front,
+  .phone-back {
+    border-radius: 36px;
+  }
+
+  .phone-island {
+    width: 70px;
+    height: 22px;
+    top: 11px;
+  }
+
+  .camera-one,
+  .camera-two,
+  .camera-three {
+    width: 34px;
+    height: 34px;
+  }
+
+  .camera-one { top: 16px; left: 16px; }
+  .camera-two { top: 16px; left: 60px; }
+  .camera-three { top: 60px; left: 16px; }
 }
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .phone-float,
   .phone-3d {
     animation: none;
+  }
+
+  .phone-3d {
+    transition: none;
   }
 }
