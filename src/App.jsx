@@ -142,10 +142,6 @@ function FrontPage({ onEnter }) {
         <div className="portrait">
           <img src="/images/arrone.png" alt="Portrait of Arrone Caagbay" />
         </div>
-        <div className="front-intro">
-          <p>VIDEO EDITOR</p>
-          <h2>Every frame tells a story.</h2>
-        </div>
       </section>
 
       {/* FOOTER */}
